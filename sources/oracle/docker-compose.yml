@@ -1,0 +1,11 @@
+# Oracle EE 21c (needs `docker login container-registry.oracle.com` + accepted license). ~10 GB image.
+services:
+  oracle-source:
+    image: container-registry.oracle.com/database/enterprise:21.3.0.0
+    container_name: oracle-source
+    ports: ["1521:1521"]
+    environment: { ORACLE_PWD: top_secret }
+    volumes: ["./init:/init:ro"]
+    networks: [cdc-net]
+networks:
+  cdc-net: { external: true }

@@ -1,0 +1,8 @@
+{
+  "name": "mongodb-source",
+  "config": {
+    "connector.class": "io.debezium.connector.mongodb.MongoDbConnector",
+    "mongodb.connection.string": "mongodb://mongo-source:27017/?replicaSet=rs0",
+    "topic.prefix": "mongo", "collection.include.list": "demo.orders"
+  }
+}

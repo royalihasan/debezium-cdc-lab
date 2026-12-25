@@ -1,0 +1,12 @@
+{
+  "name": "mssql-source",
+  "config": {
+    "connector.class": "io.debezium.connector.sqlserver.SqlServerConnector",
+    "database.hostname": "mssql-source", "database.port": "1433",
+    "database.user": "sa", "database.password": "Admin123!", "database.names": "demo",
+    "topic.prefix": "mssql", "table.include.list": "dbo.ORDERS",
+    "schema.history.internal.kafka.bootstrap.servers": "kafka:9092",
+    "schema.history.internal.kafka.topic": "schemahistory.mssql",
+    "database.encrypt": "false"
+  }
+}

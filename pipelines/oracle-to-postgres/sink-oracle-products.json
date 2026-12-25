@@ -1,0 +1,12 @@
+{
+  "name": "postgres-sink-oracle-products",
+  "config": {
+    "connector.class": "io.debezium.connector.jdbc.JdbcSinkConnector",
+    "connection.url": "jdbc:postgresql://postgres-sink:5432/sink",
+    "connection.username": "postgres", "connection.password": "postgres",
+    "topics": "oracle.DEBEZIUM.PRODUCTS",
+    "insert.mode": "upsert", "primary.key.mode": "record_key",
+    "delete.enabled": "true", "schema.evolution": "basic",
+    "table.name.format": "products_replica"
+  }
+}

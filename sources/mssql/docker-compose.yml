@@ -1,0 +1,10 @@
+services:
+  mssql-source:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: mssql-source
+    ports: ["1433:1433"]
+    environment: { ACCEPT_EULA: "Y", MSSQL_SA_PASSWORD: "Admin123!", MSSQL_PID: Standard, MSSQL_AGENT_ENABLED: "true" }
+    volumes: ["./init:/init:ro"]
+    networks: [cdc-net]
+networks:
+  cdc-net: { external: true }

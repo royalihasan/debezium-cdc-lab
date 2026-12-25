@@ -1,0 +1,14 @@
+services:
+  mongo-source:
+    image: mongo:7
+    container_name: mongo-source
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    ports: ["27017:27017"]
+    healthcheck:
+      test: >
+        mongosh --quiet --eval "try{rs.status().ok}catch(e){rs.initiate({_id:'rs0',members:[{_id:0,host:'mongo-source:27017'}]}).ok}"
+      interval: 5s
+      retries: 10
+    networks: [cdc-net]
+networks:
+  cdc-net: { external: true }

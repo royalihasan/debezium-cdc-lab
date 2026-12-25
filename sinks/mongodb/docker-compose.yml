@@ -1,0 +1,8 @@
+services:
+  mongo-sink:
+    image: mongo:7
+    container_name: mongo-sink
+    ports: ["27018:27017"]
+    networks: [cdc-net]
+networks:
+  cdc-net: { external: true }

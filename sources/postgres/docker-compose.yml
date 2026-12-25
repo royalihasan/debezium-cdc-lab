@@ -1,0 +1,11 @@
+services:
+  postgres-source:
+    image: postgres:16
+    container_name: postgres-source
+    command: ["postgres", "-c", "wal_level=logical"]
+    ports: ["5432:5432"]
+    environment: { POSTGRES_USER: postgres, POSTGRES_PASSWORD: postgres, POSTGRES_DB: demo }
+    volumes: ["./init:/docker-entrypoint-initdb.d:ro"]
+    networks: [cdc-net]
+networks:
+  cdc-net: { external: true }
